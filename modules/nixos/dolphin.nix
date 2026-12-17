@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     kdePackages.dolphin
     kdePackages.qt6ct
+		kdePackages.kio-extras
     tela-icon-theme
     darkly
   ];

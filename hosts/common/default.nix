@@ -33,6 +33,8 @@
       "rd.systemd.show_status=auto"
     ];
 
+		plymouth.logo = "${pkgs.nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png";
+
   };
 
   # Enable networking
@@ -87,6 +89,8 @@
   environment.systemPackages = with pkgs; [
     curl
     vim
+		openssl
+		net-tools
   ];
 
   programs.git = {
@@ -104,8 +108,8 @@
     snapper = {
       configs.home = {
         SUBVOLUME = "/home";
-	FSTYPE = "btrfs";
-	ALLOW_USERS = [ "amir" ];
+				FSTYPE = "btrfs";
+				ALLOW_USERS = [ "amir" ];
         TIMELINE_CREATE = true;
         TIMELINE_CLEANUP = true;
         TIMELINE_LIMIT_HOURLY = 24;

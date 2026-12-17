@@ -8,15 +8,16 @@
 
     # Noctalia
     noctalia = {
-      # url = "github:noctalia-dev/noctalia";
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     }; 
-    # Noctalia
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     }; 
+		umbriel = {
+			url = "github:noctalia-dev/umbriel";
+		};
 
     # Zen Browser
     zen-browser = {

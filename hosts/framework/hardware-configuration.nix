@@ -38,9 +38,31 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/games" = {
+    device = "/dev/mapper/luks-e70051c2-d5a3-4a3c-9c2f-a56918de5733";
+    fsType = "btrfs";
+    options = [
+      "subvol=@games"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.npu.enable = true;
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+hardware.bluetooth = {
+  enable = true;
+
+  input = {
+    General = {
+      UserspaceHID = false;
+    };
+  };
+};
+
 }

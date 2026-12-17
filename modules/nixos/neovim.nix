@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.neovim.enable = true;
 
@@ -8,4 +8,8 @@
     source =  "/nvim/dot-config/nvim";
     mutable = true;
   };
+
+  environment.systemPackages = with pkgs; [
+		tree-sitter
+	];
 }
